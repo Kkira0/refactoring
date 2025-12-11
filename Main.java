@@ -5,53 +5,32 @@ public class Main {
 
     public static void main(String[] args) {
 
-
         System.out.print("|===> Hipotekārā kredīta kalkulators <===|\n");
-        // System.out.print("Ievadiet kredīta summu: ");
 
-        int totalCreditSum = (int) readInput("ievaiet kredita summu: ", 1_000, 1_000_000);
-        float yearlyPercentageRate = readInput("ievaiet procentu summu: ", 0, 20);
-        int years = (int) readInput("ievaiet periodu summu: ", 0, 30);
+        int totalCreditSum = (int) readInput("Ievadiet kredīta summu: ", 1_000, 1_000_000);
+        float yearlyPercentageRate = readInput("Ievadiet gada procentu likmi (%): ", 0, 20);
+        int years = (int) readInput("Ievadiet periodu gados: ", 1, 30);
 
-
-        // System.out.print("Ievadiet gada procentu likmi: ");
-        // float yearlyPercentageRate = scanner.nextFloat();
-
-        // int years = 0;
-
-        // while(true){
-        //     System.out.print("Ievadiet periodu gados: ");
-        //     years = scanner.nextInt();
-
-        //     if (years > 1 && years < 30) {
-        //         break;
-        //     }
-        // }
-
-
-
-       MortgageCalculator calculator =
+        MortgageCalculator calculator2025 =
                 new MortgageCalculator(totalCreditSum, yearlyPercentageRate, years);
 
-        double monthlyPayment = calculator.calculateMonthlyPayment();
+        double monthlyPayment = calculator2025.calculateMonthlyPayment();
 
         System.out.println("Ikmēneša maksājums: " + monthlyPayment + " EUR");
 
         scanner.close();
     }
 
-
-    public static float readInput(String prompt, int lowerLimit, int upperLimit){
+    public static float readInput(String prompt, int lowerLimit, int upperLimit) {
         System.out.print(prompt);
-        float input = 0;
+        float input;
+
         while (true) {
             input = scanner.nextFloat();
-
             if (input > lowerLimit && input < upperLimit) {
-                break;
+                return input;
             }
-            System.out.print("Ievadiet vertibu noraditajas robezas.");
+            System.out.print("Ievadiet vērtību norādītajās robežās: ");
         }
-        return input;
     }
 }
